@@ -1,0 +1,175 @@
+User: Hi,I'm not able to access any pipelines in tekton
+Support: You need to be part of EBA_ORACLE_KUBE_DEV . Could you please check with any of the respective admin to get yourself added.
+Support: Oh, Ok Thanks
+
+==================================================
+
+User: hello, I want to create a new backend, but the dropdown for the Account and Environment is empty for me. Do I need any special rights?
+Support: are you logging in with your Admin account or regular account? (note: both should work for you but that will help us trouble shoot this)
+Support: The admin account
+Support: we will share you our findings shortly.!! seems like you are read-only user in the GPC account you are trying to create backend. Unless you are a Admin/User of that "Enterprise Business Application", you cant create a backend.
+Support: How can I obtain an Admin/User role?
+Support: You can ask any one of the Account Admin to change your role.
+Support: both your accounts are read only in the EBA account
+Support: Thank you both for your help!
+
+==================================================
+
+User: MIMs 7741 and 7742 are not able to resolve. Can you look into this? It was automatically created via the network monitoring tool. Nothing is happening when the resolved button is selected after retyping the info
+Support: will look into it Lalith.
+Support: Thanks ... FYI: These MIMs are auto created by the network circuit alerting tool
+Support: Hi Lalith, ITOC team Can you resolve Once again Just let me know before you Resolve. I will record the logs
+Support: I will try to resolve MIM - 7742
+Support: okay
+Support: Just did
+Support: okay
+Support: Hi Lalith, Could you add an additional email and then attempt resolving it again?
+Support: All fields should be filled out correct? Caused by, Bus segments and additional emails. It didn't resolve ... I got the spinning circle then nothing
+Support: Can you check for 7741 once please.
+Support: doing now ... I tried 7742 last time ... just created cache and filled in all fields and it resolved
+Support: This issue occurred because the API is saving the additional email as null in database. This will be addressed as part of current sprint ticket. You can resolve 7742 as well by adding additional email code.
+Support: Resolve sent ... just added the email this time, not the segment, caused by or impacted field
+
+==================================================
+
+User: Users reporting slow performance only in one region
+Support: Check regional servers/CDN nodes. Possible network latency or misconfigured load balancing.
+Support: Compare metrics across regions — CPU, latency, error rates. Also check if DNS routing or geo-based configs are misconfigured.
+Support: Check if that region is hitting a fallback server or degraded instance. Also verify autoscaling behavior.
+
+==================================================
+
+User: CI/CD pipeline failing at test stage
+Support: Check failing test logs. Common causes: environment mismatch, missing env variables, or flaky tests
+Support: Check if recent dependency updates broke compatibility. Also verify test environment services (DB, APIs) are running properly.”
+Support: Check if tests depend on external services. Mocking failures or network issues can break pipelines.
+
+==================================================
+
+User: API returning duplicate records
+Support: Check query logic and joins. Also verify if pagination or caching layer is duplicating results
+Support: Check if caching layer is appending instead of replacing results. Also verify deduplication logic.
+Support: Check if backend is merging results from multiple sources incorrectly. Also verify if duplicate inserts are happening upstream.
+
+==================================================
+
+User: Memory usage keeps increasing over time.
+Support: Likely memory leak. Check for unclosed objects, large caches, or improper data structures
+Support: Check if background workers are accumulating data in memory. Restarting temporarily fixes it, but root cause needs profiling.
+Support: Use memory profiling tools to track object growth. Also check if caches are growing without eviction policies.
+
+==================================================
+
+User: App crashes when uploading CSV file.
+Support: Validate file format and encoding. Add error handling for malformed rows and large files.
+Support: Check delimiter/format inconsistencies. Some CSVs break parsing due to unexpected separators or quotes.
+Support: Check memory usage during file processing. Large CSVs might exceed limits — consider streaming processing instead of loading full file.
+
+==================================================
+
+User: Getting ‘Permission denied’ when accessing internal tool "postman"
+Support: Check RBAC roles. User might not have required permissions. Update roles or group assignments
+Support: Check if user’s session is stale. Re-authentication might be required after role updates.
+Support: Check if user belongs to correct organization/team context. Multi-tenant setups can restrict access.
+
+==================================================
+
+User: Webhook events are not reaching our system
+Support: Verify endpoint URL and logs. Check firewall rules and ensure HTTPS certificates are valid
+Support: Check if endpoint is returning proper HTTP status codes. Non-200 responses may stop delivery.
+Support: Check if DNS or domain routing changed recently. Requests might be going to an outdated endpoint.
+
+==================================================
+
+User: High CPU usage on app server since morning.
+Support: Check for infinite loops or heavy computations. Use profiling tools and inspect recent code changes.
+Support: Check logs for repeated retries or loops. Misconfigured retry logic can spike CPU.
+Support: Ensure that the build artifacts were updated correctly. Sometimes CI builds succeed but old artifacts get deployed
+
+==================================================
+
+User: Deployment succeeded but new changes not visible.
+Support: Check if correct environment was deployed. Also restart app servers and clear cache layers
+Support: Check if feature flags are enabled. Sometimes code is deployed but features are toggled off.
+Support: Check if multiple instances are running and only some got updated. Rolling deployments can cause mixed versions
+
+==================================================
+
+User: Getting CORS error while calling internal API from frontend.
+Support: Update backend CORS config to allow the frontend origin. Ensure proper headers: `Access-Control-Allow-Origin`
+Support: Ensure credentials flag (`withCredentials`) matches backend config. Mismatch can trigger CORS failures.
+Support: Make sure preflight OPTIONS requests are handled correctly. Missing headers or blocked methods can also trigger CORS issues.
+
+==================================================
+
+User: Frontend showing old data even after refresh.
+Support: Likely caching issue. Clear CDN/browser cache or reduce cache TTL. Check if API responses are cached incorrectly.
+Support: Check API cache headers like `ETag` or `Last-Modified`. Browser might be serving cached responses.
+Support: Verify if frontend state management is caching old data. Also check if service workers or offline caching is interfering
+
+==================================================
+
+User: Notifications are not being sent to users.
+Support: Check message queue and notification worker. Also verify API keys for email/SMS provider haven’t expired.
+Support: Check if notification templates or configs changed. Sometimes messages fail silently due to invalid payload formats.
+Support: Check if messages are stuck in retry queues or failing due to rate limits from external providers. Review provider response logs.
+
+==================================================
+
+User: Seeing ‘Too many connections’ error in MySQL
+Support: Connection pool is exhausted. Increase pool size or fix connection leaks in code. Ensure connections are properly closed
+Support: Check if batch jobs or scripts are opening too many connections at once. Throttle concurrency if needed.
+Support: Check if long-running queries are holding connections. Killing slow queries might free up connections
+Support: If you can still access the terminal as a root or admin user, run this command to temporarily increase the limit without a restart: sql ```SET GLOBAL max_connections = 500;```
+
+==================================================
+
+User: Internal API calls timing out after 30 seconds.
+Support: Check upstream service latency. Increase timeout only after fixing root cause (slow DB, network issues, or blocking calls)
+Support: Enable distributed tracing to identify which service is causing delay. Also check for thread blocking or synchronous calls that should be async.”
+Support: Look for cascading failures — one slow service can delay everything downstream. Circuit breakers might help here.
+
+==================================================
+
+User: Search feature not returning expected results after yesterday’s deploy
+Support: Rebuild search index. If using Elasticsearch, check mapping changes and reindex data
+Support: Check if the search service is pointing to the correct index/alias. Sometimes deploys switch indices but queries still hit old ones.
+Support: Check if filters or query logic changed. Even small changes in search queries can drastically affect results.
+
+==================================================
+
+User: File uploads failing with ‘413 Request Entity Too Large’
+Support: Increase upload limit in reverse proxy (Nginx/Apache) and backend config. Example: `client_max_body_size` in Nginx
+Support: Verify if any API gateway or load balancer is enforcing request size limits. You may need to update limits across all layers, not just backend.
+Support: Also check frontend limits — sometimes file size validation is inconsistent between UI and backend.
+
+==================================================
+
+User: Our background jobs are stuck in ‘pending’ state
+Support: Check worker service. Likely workers are down or queue (Redis/Kafka) is not reachable. Restart workers and verify queue connectivity.
+Support: Check if job scheduler is running. Sometimes cron or scheduler service crashes and stops dispatching jobs.
+Support: Inspect the queue backlog and retry counts. Jobs might be failing silently — check dead-letter queues and error logs.
+
+==================================================
+
+User: Users are getting logged out randomly every few minutes.
+Support: Session expiry is probably misconfigured. Verify token TTL and clock sync between servers (NTP). Also check if load balancer is dropping sticky sessions.
+Support: Check if refresh tokens are being rotated correctly. Also confirm cookies aren’t being cleared due to domain/path mismatches or HTTPS issues.
+Support: Check if multiple auth systems are conflicting (e.g., session + JWT). Also verify cookie expiration and SameSite settings.
+
+==================================================
+
+User: Login API is returning 500 errors intermittently. Any idea why?
+Support: Check authentication service logs. Likely causes: expired JWT secret, DB connection pool exhaustion, or a failing external auth provider.
+Support: Look at error patterns in logs — if it’s intermittent, it could be load-related. Check rate limits, thread exhaustion, or failing downstream dependencies.
+Support: Check if there’s any rate limiting or burst traffic. Also verify if any dependency like Redis/session store is failing intermittently.
+
+==================================================
+
+User: Hey, our internal dashboard is taking 10–15 seconds to load. Anyone seen this?
+Support: Check slow DB queries first. Enable query logging and add indexes on frequently filtered columns. Also verify if any recent deployment introduced heavy joins.
+Support: Profile the backend endpoints using APM tools (like tracing). Also check if any recent feature added extra API calls on page load or introduced N+1 query issues.
+Support: Could be frontend-heavy rendering. Check if large payloads are being returned or if unnecessary components are re-rendering. Try analyzing with browser dev tools.
+
+==================================================
+

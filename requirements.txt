@@ -1,0 +1,5 @@
+slack-bolt==1.28.0
+slack-sdk==3.41.0
+python-dotenv==1.2.2
+langgraph==1.1.6
+openai

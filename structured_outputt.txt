@@ -1,0 +1,97 @@
+Query: User is unable to access pipelines in Tekton.
+Solution: The user must be added to the EBA_ORACLE_KUBE_DEV group by a respective administrator.
+
+Query: The dropdowns for Account and Environment are empty when attempting to create a new backend.
+Solution: Ensure the user account has the necessary permissions; if the account is set to "read only," an Account Admin must change the role to provide the required access.
+
+Query: MIMs 7741 and 7742 are unable to be resolved.
+Solution: Ensure all required fields (specifically the additional email field) are filled out before attempting to resolve the MIM, as the API currently saves the additional email as null in the database.
+
+Query: Users are reporting slow performance limited to one specific region.
+Solution: Compare CPU, latency, and error rate metrics across regions; verify regional servers, CDN nodes, DNS routing, and geo-based configurations; and check for degraded instances, fallback server usage, or autoscaling issues in that region.
+
+Query: CI/CD pipeline is failing at the test stage.
+Solution: Review the failing test logs to identify the root cause. Verify that environment variables are correct, environment services (DB, APIs) are running, and recent dependency updates have not caused compatibility issues. Additionally, check for network issues or mocking failures if tests depend on external services.
+
+Query: API is returning duplicate records.
+Solution: Verify query logic and joins, check if the caching layer is appending instead of replacing results, ensure the backend is not merging results from multiple sources incorrectly, and verify if duplicate inserts are occurring upstream.
+
+Query: Memory usage is continuously increasing over time (potential memory leak).
+Solution: Use memory profiling tools to track object growth and investigate the following:
+- Unclosed objects or improper data structures.
+- Background workers accumulating data in memory.
+- Caches that are growing without eviction policies.
+
+Query: App crashes when uploading CSV files.
+Solution: Validate file format and encoding, implement error handling for malformed rows, and utilize streaming processing instead of loading the full file into memory to handle large files and prevent memory limit crashes.
+
+Query: User is receiving a ‘Permission denied’ error when accessing the internal tool "postman".
+
+Solution: 
+- Verify and update the user's RBAC roles or group assignments.
+- Ensure the user re-authenticates to refresh any stale sessions after role updates.
+- Confirm the user is assigned to the correct organization or team context.
+
+Query: Webhook events are not reaching the system.
+Solution: Verify the endpoint URL, logs, and firewall rules. Ensure HTTPS certificates are valid, the endpoint is returning 200 HTTP status codes, and that DNS or domain routing has not changed.
+
+Query: High CPU usage on the app server.
+Solution: Use profiling tools to check for infinite loops or heavy computations, inspect recent code changes, and check logs for misconfigured retry logic causing repeated loops.
+
+Query: Deployment succeeded but new changes are not visible.
+Solution: Check if the correct environment was deployed, restart app servers, clear cache layers, verify that feature flags are enabled, and ensure all instances were updated in the case of rolling deployments.
+
+Query: Getting CORS error while calling internal API from frontend.
+Solution: Update the backend CORS configuration to allow the frontend origin by ensuring the `Access-Control-Allow-Origin` header is set. Additionally, ensure that the `withCredentials` flag matches the backend configuration and that preflight OPTIONS requests are handled correctly with the appropriate headers and allowed methods.
+
+Query: Frontend is displaying outdated data even after a page refresh.
+Solution: Clear the CDN and browser cache, or reduce the cache TTL. Verify that API response headers (such as `ETag` or `Last-Modified`) are configured correctly and check if frontend state management, service workers, or offline caching mechanisms are retaining old data.
+
+Query: Notifications are not being sent to users.
+Solution: Check the message queue and notification worker, and verify that API keys for email/SMS providers have not expired. Review notification templates and configurations for invalid payload formats, and check provider response logs to see if messages are stuck in retry queues or failing due to external rate limits.
+
+Query: MySQL ‘Too many connections’ error.
+Solution: 
+- Increase the connection pool size or fix connection leaks in the application code by ensuring connections are properly closed.
+- Throttle concurrency for batch jobs or scripts that open multiple connections simultaneously.
+- Identify and terminate long-running queries that are holding connections open.
+- Increase the connection limit via the terminal using root/admin access.
+
+Query: Internal API calls are timing out after 30 seconds.
+Solution: Identify the root cause of latency (such as slow database queries, network issues, or blocking calls) using distributed tracing. Address the underlying performance issues before increasing timeouts, and consider implementing asynchronous calls and circuit breakers to prevent cascading failures.
+
+Query: Search feature is not returning expected results following a deployment.
+Solution: Rebuild the search index, verify that the search service is pointing to the correct index/alias, and check for changes in filters or query logic.
+
+Query: File uploads are failing with a ‘413 Request Entity Too Large’ error.
+Solution: Increase the upload size limits across all infrastructure layers:
+1. Update the reverse proxy configuration (e.g., set `client_max_body_size` in Nginx).
+2. Update the backend configuration limits.
+3. Adjust limits on any API gateways or load balancers.
+4. Ensure frontend file size validation is consistent with the backend limits.
+
+Query: Background jobs are stuck in the ‘pending’ state.
+Solution: 
+1. Restart worker services and verify connectivity to the queue (e.g., Redis/Kafka).
+2. Ensure the job scheduler or cron service is running and dispatching jobs.
+3. Inspect the queue backlog, dead-letter queues, and error logs to identify silently failing jobs.
+
+Query: Users are being logged out randomly every few minutes.
+Solution: Verify the following configurations:
+- Token TTL and clock synchronization between servers (NTP).
+- Load balancer sticky session settings.
+- Refresh token rotation.
+- Cookie domain/path mismatches and HTTPS settings.
+- Conflict between multiple authentication systems (e.g., session vs. JWT).
+- Cookie expiration and SameSite settings.
+
+Query: Login API is returning intermittent 500 errors.
+Solution: Investigate the authentication service logs for error patterns. Check for the following potential causes: expired JWT secrets, database connection pool exhaustion, failing external auth providers, rate limiting, thread exhaustion, or intermittent failures in downstream dependencies such as Redis/session stores.
+
+Query: The internal dashboard is experiencing slow load times (10–15 seconds).
+
+Solution:
+- Database: Enable query logging to identify slow queries, add indexes to frequently filtered columns, and check for heavy joins.
+- Backend: Use APM tools to profile endpoints and check for N+1 query issues or an increase in API calls per page load.
+- Frontend: Use browser developer tools to analyze for large payloads and unnecessary component re-rendering.
+
